@@ -1,0 +1,25 @@
+# Secrets and runtime state — never commit these.
+config.env
+*.token
+*.key
+*_token*
+auth-profiles.json
+openclaw.json
+digest.sqlite
+digest_input.txt
+digest_output.txt
+digest.log
+edge-profile/
+node_modules/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# GitOps runtime logs (on the VM)
+deploy.log
+
+# Python venvs + device-login scratch (runtime, on the VM)
+.venv/
+login.out
+token-cache.json

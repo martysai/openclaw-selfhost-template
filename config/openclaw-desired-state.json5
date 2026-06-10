@@ -1,0 +1,74 @@
+// Example OpenClaw desired plugin/skill state.
+//
+// Apply additively with:
+//   openclaw config patch --file config/openclaw-desired-state.json5
+//
+// This is a template, not a full replacement for your live config. Remove
+// plugins/skills you do not use before applying.
+{
+  plugins: {
+    entries: {
+      // Channels. Enable only the channels you have configured with credentials.
+      telegram: { enabled: true },
+      discord: { enabled: false },
+      whatsapp: { enabled: false },
+
+      // Model/provider examples.
+      "github-copilot": { enabled: true },
+
+      // Web search examples.
+      duckduckgo: { enabled: true },
+      searxng: {
+        enabled: false,
+        config: { webSearch: { baseUrl: "http://localhost:8888" } },
+      },
+      tavily: { enabled: false },
+      exa: { enabled: false },
+      firecrawl: { enabled: false },
+      perplexity: { enabled: false },
+      "web-readability": { enabled: true },
+
+      // Content/memory/workflow examples.
+      "document-extract": { enabled: true },
+      "memory-core": { enabled: true },
+      "memory-wiki": { enabled: true },
+      webhooks: { enabled: false },
+    },
+  },
+
+  agents: {
+    defaults: {
+      // Keep active transcripts bounded on small VMs. Tune for your model context
+      // window and expected chat length.
+      compaction: {
+        maxActiveTranscriptBytes: 800000,
+        truncateAfterCompaction: true,
+        keepRecentTokens: 24000,
+        reserveTokens: 32000,
+        notifyUser: true,
+      },
+    },
+  },
+
+  tools: {
+    exec: {
+      timeoutSec: 600,
+    },
+    loopDetection: {
+      enabled: true,
+    },
+  },
+
+  skills: {
+    entries: {
+      "coding-agent": { enabled: true },
+      github: { enabled: true },
+      discord: { enabled: false },
+      gog: { enabled: false },
+      mcporter: { enabled: false },
+      "nano-pdf": { enabled: false },
+      summarize: { enabled: true },
+      tmux: { enabled: true },
+    },
+  },
+}

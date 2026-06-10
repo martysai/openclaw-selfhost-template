@@ -1,0 +1,7 @@
+[Unit]
+Description=OpenClaw gateway health watchdog (self-heal + Telegram alert)
+After=openclaw-gateway.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/health-check/run_health.sh

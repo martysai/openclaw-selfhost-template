@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily OpenClaw Discord digest (06:00 UTC = 08:00 Europe/Stockholm in summer)
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the OpenClaw gateway health watchdog every few minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=4min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

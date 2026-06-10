@@ -1,0 +1,6 @@
+[Unit]
+Description=OpenClaw failure pager for %i
+
+[Service]
+Type=oneshot
+ExecStart=%h/health-check/alert.sh "unit %i entered a failed state"

@@ -1,0 +1,9 @@
+[Unit]
+Description=OpenClaw Discord -> email digest
+Wants=openclaw-gateway.service
+After=openclaw-gateway.service network-online.target
+
+[Service]
+Type=oneshot
+Environment=TZ=Europe/Stockholm
+ExecStart=%h/discord-digest/run_digest.sh

@@ -1,0 +1,16 @@
+[Unit]
+Description=rclone mount personal OneDrive (read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+TimeoutStartSec=45
+ExecStartPre=/bin/mkdir -p %h/onedrive
+ExecStart=%h/.local/bin/rclone mount onedrive: %h/onedrive --read-only --vfs-cache-mode full --vfs-cache-max-size 2G --vfs-cache-max-age 24h --dir-cache-time 12h --poll-interval 1m --umask 077 --log-level INFO --log-file %h/.config/rclone/onedrive-mount.log
+ExecStop=/usr/bin/fusermount3 -uz %h/onedrive
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

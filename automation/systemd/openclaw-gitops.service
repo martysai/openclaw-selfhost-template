@@ -1,0 +1,8 @@
+[Unit]
+Description=OpenClaw GitOps deploy (pull OWNER/openclaw-selfhost-template and reconcile)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/gitops/openclaw/automation/gitops-deploy.sh

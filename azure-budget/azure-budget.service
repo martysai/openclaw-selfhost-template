@@ -1,0 +1,8 @@
+[Unit]
+Description=Azure budget monitor -> Telegram via OpenClaw
+Wants=openclaw-gateway.service
+After=openclaw-gateway.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/azure-budget/run_budget.sh
