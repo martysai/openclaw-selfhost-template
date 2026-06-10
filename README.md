@@ -1,8 +1,18 @@
-# OpenClaw self-host template
+# OpenClaw Azure self-host template
 
-A sanitized, history-free template for running OpenClaw on a small VM with a
-pull-based GitOps workflow, optional GitHub coding access, optional Discord/email
-digests, health checks, and conservative cloud-drive guardrails.
+<p align="center">
+  <img src="assets/openclaw-azure-logo.png" alt="Azure and OpenClaw self-hosting logo" width="520">
+</p>
+
+A sanitized, history-free template for running **OpenClaw on Microsoft Azure** —
+centered on a small Azure Linux VM, Bicep-managed infrastructure, a pull-based
+GitOps workflow, optional GitHub coding access, optional Discord/email digests,
+health checks, and conservative cloud-drive guardrails.
+
+Use this repository as a starting point for an **Azure + OpenClaw self-hosting
+setup**, not as a generic all-cloud deployment framework. Most examples assume
+Ubuntu on Azure, Azure-managed identity where useful, and private access through
+Tailscale or similarly restricted networking.
 
 This repository is intentionally **not** a verbatim copy of a private deployment.
 It uses placeholders for domains, users, Azure resources, GitHub owners, chat
@@ -12,7 +22,7 @@ ids, and email accounts. Secrets must stay outside git.
 
 | Area | Path | Purpose |
 | --- | --- | --- |
-| VM IaC | `infra/` | Bicep sketch for managing an existing Azure VM in place |
+| Azure VM IaC | `infra/` | Bicep sketch for managing an existing Azure VM in place |
 | Pull-based deploy | `automation/` | VM-side GitOps timer that pulls this repo and reconciles scripts/config |
 | OpenClaw desired state | `config/` | Additive config patch examples and plugin setup notes |
 | Runtime hardening | `systemd/` | Example gateway memory limits for small VMs |
@@ -20,7 +30,7 @@ ids, and email accounts. Secrets must stay outside git.
 | Cloud drives | `cloud-drives/` | Read-only rclone mount examples and safety policy |
 | GitHub access | `github-access/` | Hidden-prompt helper for `gh` auth on the VM |
 | Digests/email | `scripts/`, `email/`, `systemd/` | Discord-to-email digest pattern and HTML email renderer |
-| Budget report | `azure-budget/` | Optional Azure cost summary job |
+| Azure budget report | `azure-budget/` | Optional Azure cost summary job |
 | Crabbox | `crabbox/` | Optional remote test/build execution notes |
 | Papers skill | `papers/` | Optional scholarly search/report skill |
 | Workspace policy | `workspace/AGENTS.md` | Generic guardrails to append to an OpenClaw workspace |
